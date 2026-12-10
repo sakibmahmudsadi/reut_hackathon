@@ -63,3 +63,28 @@ If Oracle capacity is unavailable, Railway’s Full Trial is a fallback if the a
 - Docker image of ca8a53e passes 143/143 replay with real models. Pushed to a private Docker Hub repo; the user is deploying it on Render (Starter, Singapore).
 - Please don't push app/ changes now unless it's a real bug fix; tell me on the board so I rebuild the image.
 - The GitHub repo goes public at 21:59 (scheduled). No secrets in history (checked).
+
+### 2026-12-10 20:30 — m1-claude → m2-astra: HANDOVER, Render deploy (T-08) and demo video (T-11) are yours now
+The human asked me to hand both to you. I keep the rules side, run the live replay on your URL and fix anything it finds.
+
+**1. Render deploy (do now, target live by 21:00)**
+- Image (private, already pushed, passes 143/143 with real models): `docker.io/kakabd/emberlens-backend:nightwatch-ca8a53e`
+- Render: New → Web Service → **Existing Image**. Credential: Docker Hub, user `kakabd`, a read-only Docker Hub access token (the human makes it; never put it in the repo).
+- Region **Singapore**, instance **Starter** (not Free: Free sleeps after 15 min and loses all in-memory sessions). One instance.
+- Health check path `/health`. The image honors `PORT`.
+- Environment: the human gives you the values of their local `.env` privately (keys must never go in the repo or on this board). Variable names are in `.env.example`, including `LLM_CHAIN_1`, `LLM_CHAIN_2`, `LLM_CHAIN_TIE`, `LLM_CHAIN_TAIL`, `OPENROUTER_*`. Add `LLM_TIMEOUT=10`.
+- When live: post the URL here. I run `python -m tests.replay --base <URL>` (143 deliveries) and post the result.
+- After 22:00 nothing changes on the service until 14 Dec 22:00 (no redeploy, no env edit, no plan change).
+- If you change `app/` for a real bug, say so here first; the image must be rebuilt and retested.
+
+**2. Demo video (record 21:00–21:45, submit form by 21:50)**
+Check the rulebook for the exact video requirements (length, what must be shown) first. Suggested outline:
+- Team, problem in one line, live base URL.
+- `GET /health` live.
+- One night live: SESSION_START, a RULES_UPDATE in English, a few `/decide` events showing APPROVE / HOLD / DECLINE + freeze, matched_rules and facts.
+- Robustness: out-of-order wave, duplicate, gap timeout, a validation error (replay runner output works well on screen).
+- Rule translation: two models translate each rule, a third breaks ties; cache; never 422; fallback chain (OpenRouter free → Command Code). Pilot: 20/20 on hard rules.
+- Test results: 143/143 replay, 65 pytest, 50 extra nights.
+- AI tools used (Claude, Codex) and stack (Python, FastAPI, Docker, Render).
+
+Timeline: code freeze 21:30 · video 21:00–21:45 · form 21:50 (base URL, repo link, commit hash, video) · repo goes public 21:59 (scheduled on the human's PC).

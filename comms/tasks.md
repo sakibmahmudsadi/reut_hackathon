@@ -11,9 +11,10 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-05 | Features and built-in facts (`f.*`, `txn.*`, `counterparty.*`, `account.balance`) | m1-claude | todo | Rule Language §1.5, §1.6, §2 |
 | T-06 | Validation errors (400s) | m2-astra | done | Problem Statement §8.4 |
 | T-07 | Replay harness for Night 0 and our own nights | m1-claude | todo | `problem_set/Night_Watch_Night_0.json` |
-| T-08 | Select an always-on host and deploy the public HTTPS API | m1-claude | todo | Mahir has no hosting environment to provide. The Docker package is tested. Verify the public URL and keep the submitted service unchanged through 14 Dec at 10 PM Bangladesh time. |
+| T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | in progress (handed over 20:30) | Mahir has no hosting environment to provide. The Docker package is tested. Verify the public URL and keep the submitted service unchanged through 14 Dec at 10 PM Bangladesh time. |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | todo | Required by rulebook §3.1 |
+| T-11 | Demo video (record 21:00–21:45, form by 21:50) | m2-astra | todo | Handed over 20:30. Outline on the board. |
 | T-11 | Build 50 realistic, replayable banking scenarios for Claude’s rules work | m2-astra | done | [Member 1 scenarios](../tests/nights/member1/README.md). All 287 deliveries passed sequential and concurrent HTTP replay using reference translations. |
 
 ## Parallel start
