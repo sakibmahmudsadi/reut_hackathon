@@ -1,0 +1,44 @@
+name: Render health check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-57/5 * 10-14 12 *'
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    outputs:
+      finished: ${{ steps.window.outputs.finished }}
+    steps:
+      - name: Check the judging window
+        id: window
+        run: |
+          # Judging ends at 22:00 in Dhaka (UTC+6).
+          if (( $(date +%s) >= $(date --utc --date='2026-12-14 16:00:00 UTC' +%s) )); then
+            echo 'finished=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify the public health response
+        if: steps.window.outputs.finished != 'true'
+        run: |
+          set -o pipefail
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 85 \
+            --retry 1 --retry-delay 2 https://night-watch-ruet-goiu.onrender.com/health \
+            | jq --exit-status '.status == "ok"'
+
+  stop-schedule:
+    needs: check
+    if: needs.check.outputs.finished == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Disable this schedule after judging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable render-health.yml --repo "$GITHUB_REPOSITORY"

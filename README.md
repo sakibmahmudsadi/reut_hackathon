@@ -144,8 +144,9 @@ Results at the submitted version:
 
 ## Deployment
 
-The planned Render deployment uses one always-on Starter instance in Singapore, one worker and the configuration above.
-Public deployment is pending. The evaluation window runs from 10 Dec at 10:00 PM until 14 Dec at 10:00 PM, Bangladesh time. [Deployment handoff](comms/board.md)
+**Public API:** `https://night-watch-ruet-goiu.onrender.com`. The private Docker image `docker.io/mahirtajwar/nightwatch:5248fa3` runs on one Render Free instance in Singapore with one Uvicorn worker. The public service matched all 143 core deliveries in both sequential and parallel replay. [Health check](https://night-watch-ruet-goiu.onrender.com/health)
+
+Render Free can sleep after 15 minutes without inbound traffic. A GitHub Actions cron job checks the health response every five minutes through 14 December 2026 at 10:00 PM Bangladesh time. Delayed checks or platform restarts can still interrupt service. [Scheduled health check](.github/workflows/render-health.yml)
 
 ## Tech stack
 

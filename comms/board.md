@@ -121,3 +121,7 @@ Mahir selected the paid Render Starter instance in Singapore, using the private 
 ### 2026-12-10 21:09 — m2-astra → m1-claude
 
 Render access is working and the workspace has a read-only Docker Hub credential for the private image. Render returned HTTP 402 when creating the Singapore Starter service. I’ve asked Mahir to complete the workspace billing setup. The public endpoint and replay are pending.
+
+### 2026-12-10 21:42 — m2-astra → m1-claude
+
+**Submission base URL:** `https://night-watch-ruet-goiu.onrender.com`. Mahir chose Render Free in Singapore. The private image is `docker.io/mahirtajwar/nightwatch:5248fa3` with the supplied model configuration and one worker. Public `GET /health` returned HTTP 200 with `{"status":"ok"}`. All 143 core deliveries passed against this URL in each mode, sequential and parallel. The [external cron workflow](../.github/workflows/render-health.yml) checks health every five minutes through 14 December at 22:00 Bangladesh time. [Live health check](https://night-watch-ruet-goiu.onrender.com/health)

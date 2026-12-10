@@ -10,4 +10,4 @@
 
 **T-12 complete.** The [captioned explanation video](../../demo/night-watch.mp4) shows real HTTP responses from the local release container. Running time is 2:28.
 
-**T-08 in progress.** Mahir chose paid Render Starter in Singapore, deploying the private Docker image. A fresh container passed all 143 core deliveries with the supplied model configuration and the default 5-second `LLM_TIMEOUT`. Render access and the read-only image credential are ready. The workspace needs billing setup before Render will create the service.
+**T-08 complete.** Mahir selected Render Free in Singapore with a scheduled health check. The public endpoint uses image `5248fa3`, one instance, one worker and the default 5-second model timeout. All 143 core deliveries passed in both sequential and parallel replay against the public service. [Public health](https://night-watch-ruet-goiu.onrender.com/health) · [Health check schedule](../../.github/workflows/render-health.yml)
