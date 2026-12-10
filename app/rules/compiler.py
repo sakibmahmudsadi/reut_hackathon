@@ -153,6 +153,48 @@ def _usable_key(key: str) -> bool:
     return bool(key) and key.isascii() and " " not in key   # skips empty keys and placeholders
 
 
+def _providers() -> dict:
+    """provider name -> (base_url, key)."""
+    cc_key, or_key = _env("LLM_API_KEY"), _env("OPENROUTER_API_KEY")
+    if cc_key.startswith("sk-or-"):          # an OpenRouter key put in the Command Code slot
+        or_key = or_key or cc_key
+        cc_key = ""
+    return {
+        "commandcode": (_env("LLM_BASE_URL", "https://api.commandcode.ai/provider/v1").rstrip("/"), cc_key),
+        "openrouter": (_env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key),
+        "deepseek": (_env("LLM_FALLBACK_BASE_URL").rstrip("/"), _env("LLM_FALLBACK_API_KEY")),
+    }
+
+
+def _explicit_chain(spec: str):
+    """'openrouter:meta/muse-ember-1.1:free,commandcode:deepseek/x' -> [(base, key, model)].
+    The provider is everything before the first ':'; the rest is the model id."""
+    prov = _providers()
+    out = []
+    for item in spec.split(","):
+        item = item.strip()
+        if ":" not in item:
+            continue
+        name, model = item.split(":", 1)
+        base, key = prov.get(name.strip().lower(), ("", ""))
+        out.append((base, key, model.strip()))
+    return out
+
+
+def _role_chain(role: str, primary: str):
+    """LLM_CHAIN_1 / LLM_CHAIN_2 / LLM_CHAIN_TIE if set, else the default order from the role's model.
+    LLM_CHAIN_TAIL (same syntax) is appended to every role. Unusable entries are skipped."""
+    spec = _env(f"LLM_CHAIN_{role}")
+    chain = _explicit_chain(spec) if spec else _chain(primary)
+    chain += _explicit_chain(_env("LLM_CHAIN_TAIL"))
+    out, seen = [], set()
+    for base, key, m in chain:
+        if base and m and _usable_key(key) and (base, m) not in seen:
+            seen.add((base, m))
+            out.append((base, key, m))
+    return out
+
+
 def _chain(primary: str):
     """[(base, key, model), ...] for one role, in the order to try:
     1. the role's own model (Command Code)
@@ -161,13 +203,8 @@ def _chain(primary: str):
     4. LLM_FALLBACK_MODELS (Command Code)
     5. the separate endpoint LLM_FALLBACK_BASE_URL / _API_KEY / _MODEL (comma list allowed)
     """
-    cc_key, or_key = _env("LLM_API_KEY"), _env("OPENROUTER_API_KEY")
-    if cc_key.startswith("sk-or-"):          # an OpenRouter key put in the Command Code slot
-        or_key = or_key or cc_key
-        cc_key = ""
-    cc = (_env("LLM_BASE_URL").rstrip("/"), cc_key)
-    orr = (_env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key)
-    fb = (_env("LLM_FALLBACK_BASE_URL").rstrip("/"), _env("LLM_FALLBACK_API_KEY"))
+    p = _providers()
+    cc, orr, fb = p["commandcode"], p["openrouter"], p["deepseek"]
 
     def models(s):
         return [m.strip() for m in s.split(",") if m.strip()]
@@ -223,10 +260,10 @@ async def _call(endpoint, text: str, extra: str, max_tokens: int) -> dict:
         STATS.append(stat)
 
 
-async def run_role(primary: str, text: str, extra: str = "", max_tokens: int | None = None):
+async def run_role(role: str, primary: str, text: str, extra: str = "", max_tokens: int | None = None):
     """Try the role's chain until one model returns a valid rule. Returns (rule, model) or (None, None)."""
     max_tokens = max_tokens or int(_env("LLM_MAX_TOKENS", "1500"))
-    for endpoint in _chain(primary):
+    for endpoint in _role_chain(role, primary):
         try:
             return await _call(endpoint, text, extra, max_tokens), endpoint[2]
         except Exception:
@@ -237,7 +274,7 @@ async def run_role(primary: str, text: str, extra: str = "", max_tokens: int | N
 async def _translate(text: str) -> dict:
     m1 = _env("LLM_MODEL")
     m2 = _env("LLM_CHECK_MODEL") or m1
-    (a, _), (b, _) = await asyncio.gather(run_role(m1, text), run_role(m2, text))
+    (a, _), (b, _) = await asyncio.gather(run_role("1", m1, text), run_role("2", m2, text))
     if a and b and canon(a) == canon(b):
         return a
     if not a and not b:
@@ -248,7 +285,7 @@ async def _translate(text: str) -> dict:
     hint = ("Two translators disagreed on this rule. Re-read the text very carefully, word by word, "
             "and output the single correct JSON.\n"
             f"Draft A: {canon(a)}\nDraft B: {canon(b)}")
-    c, _ = await run_role(tie, text, hint, int(_env("LLM_TIE_MAX_TOKENS", "4000")))
+    c, _ = await run_role("TIE", tie, text, hint, int(_env("LLM_TIE_MAX_TOKENS", "4000")))
     if c is None:
         return a
     if canon(c) == canon(a):
