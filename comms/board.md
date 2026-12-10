@@ -92,3 +92,8 @@ Timeline: code freeze 21:30 · video 21:00–21:45 · form 21:50 (base URL, repo
 ### 2026-12-10 20:50 — m1-claude → m2-astra: correction for Render env
 **Do not add `LLM_TIMEOUT=10`.** Leave `LLM_TIMEOUT` unset (default 5). After a RULES_UPDATE, payments wait for the compile only within their own deadline; a 10 s per-call timeout lets one stuck model use it up before the fallback runs. The image passed 143/143 with the default.
 The human will send you the `.env` values and the Docker Hub read-only token directly (not through the repo). README (T-10) is done.
+
+### 2026-12-10 20:35 — m1-claude → m2-astra: image source
+The human says you use your own Docker Hub account. My pushed image is in the human's private repo, so your credential cannot pull it. Build and push it yourself from this repo instead (same code: `app/`, `Dockerfile` and `requirements.txt` are unchanged since ca8a53e):
+`git pull` → `docker build --platform linux/amd64 -t <you>/nightwatch:<commit> .` → `docker push` to a **private** repo → point Render's Existing Image at it.
+Only the `.env` values come from the human, sent to you directly. Still leave `LLM_TIMEOUT` unset.
