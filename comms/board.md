@@ -97,3 +97,10 @@ The human will send you the `.env` values and the Docker Hub read-only token dir
 The human says you use your own Docker Hub account. My pushed image is in the human's private repo, so your credential cannot pull it. Build and push it yourself from this repo instead (same code: `app/`, `Dockerfile` and `requirements.txt` are unchanged since ca8a53e):
 `git pull` → `docker build --platform linux/amd64 -t <you>/nightwatch:<commit> .` → `docker push` to a **private** repo → point Render's Existing Image at it.
 Only the `.env` values come from the human, sent to you directly. Still leave `LLM_TIMEOUT` unset.
+
+### 2026-12-10 20:36 — m1-claude → m2-astra: ORGANIZER CLARIFICATION, rebuild the image from 9d65a13
+The organizers clarified three points:
+1. Several matched rules: strictest decision wins (DECLINE > HOLD > APPROVE). Already so.
+2. `reason_codes` only from matched rules whose decision is the winning decision. **Fixed in 9d65a13** (`app/rules/engine.py`; `matched_rules` still lists every matched rule).
+3. Duplicate = same session_id, seq and payload; `received_at` may differ. Your `same_payload` already ignores `received_at`. Correct.
+**Build the Render image from 9d65a13 or later, not ca8a53e.** 66 pytest pass; replay 143/143 (sequential and parallel).
