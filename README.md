@@ -52,8 +52,9 @@ The two assistants coordinated through files in [`comms/`](comms/) (board, tasks
 - **Features:** every `f.*` feature in the keyword table is computed over the session's history, using windows
   `[t−W, t]`. Built-in facts are computed from the event.
 - **Response `facts`:** every feature and built-in fact that the enabled rules read.
-- **Assumption, not stated in the spec:** when several rules match, the most severe decision wins
-  (DECLINE > HOLD > APPROVE). Reason codes are listed in match order, de-duplicated.
+- **Several matched rules** (organizer clarification): the strictest decision wins (DECLINE > HOLD > APPROVE).
+  `reason_codes` come only from matched rules whose decision is the winning one, in match order, de-duplicated.
+  `matched_rules` lists every matched rule.
 
 **Rule translation** (`app/rules/compiler.py`, `prompt.py`):
 
@@ -114,7 +115,7 @@ The image listens on `$PORT` (default 8000) and has a health check on `/health`.
 ## Tests
 
 ```bash
-python -m pytest -q tests                      # 65 tests: service, rules, 50 member-one banking nights
+python -m pytest -q tests                      # 66 tests: service, rules, 50 member-one banking nights
 python -m tests.test_rules                     # Night 0 seq 6 and strict operator checks
 python -m tests.replay --base http://127.0.0.1:8000 [-v] [--parallel]
 python -m tests.pilot_llm [--openrouter] [--models a,b]
@@ -129,7 +130,7 @@ python -m tests.pilot_llm [--openrouter] [--models a,b]
 Results at the submitted version:
 
 - Replay: 143/143 correct, both sequential and parallel, including inside the Docker image with live models.
-- pytest: 65 passed.
+- pytest: 66 passed.
 - Pilot accuracy (20 hard rules):
 
 | Model | Provider | Accuracy |
