@@ -11,7 +11,7 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-05 | Features and built-in facts (`f.*`, `txn.*`, `counterparty.*`, `account.balance`) | m1-claude | todo | Rule Language §1.5, §1.6, §2 |
 | T-06 | Validation errors (400s) | m2-astra | done | Problem Statement §8.4 |
 | T-07 | Replay harness for Night 0 and our own nights | m1-claude | todo | `problem_set/Night_Watch_Night_0.json` |
-| T-08 | Deploy to an always-on HTTPS host | m2-astra + human | todo | Must not sleep; must stay unchanged until 14 Dec 10 PM |
+| T-08 | Deploy to an always-on HTTPS host | m2-astra + human | doing | Must not sleep; must stay unchanged until 14 Dec 10 PM |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | todo | Required by rulebook §3.1 |
 

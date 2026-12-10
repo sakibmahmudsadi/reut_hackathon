@@ -6,4 +6,4 @@
 
 **Run** `python -m pip install -r requirements.txt` then `python -m uvicorn app.main:app --workers 1`. Run the service tests with `python -m unittest tests.test_service`.
 
-**Next** T-08, public HTTPS deployment.
+**Now** T-08, packaging the single-worker service and checking access to an always-on public host.
