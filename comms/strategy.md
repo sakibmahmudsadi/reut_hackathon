@@ -23,7 +23,7 @@ The split is about even: 32 marks plus rule correctness for m1, 56 for m2. m2's 
 1. **Stack: Python 3 + FastAPI + uvicorn, ONE worker, all state in memory.** One process means no cross-process locking, and each night is small. A per-session `asyncio.Lock` handles concurrency.
 2. **Rule compiler: an LLM through an OpenAI-compatible client, one call per rule, all in parallel**, temperature 0. Provider is set by env vars `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` (DeepSeek first, since the human has a key; we can swap without a code change). Use a non-reasoning model for speed. The prompt carries the full keyword table, the §1.7 desk conventions, and the Night 0 example. Results are cached by rule text: hidden nights probably repeat texts, and a cache hit costs 0 ms. The output is validated against the condition schema. A fact name that isn't in the table is kept as-is, so it reads as *missing*, which is what the spec wants. Retry once on invalid JSON.
 3. **Acknowledge rule installation within the HTTP deadline.** On `SESSION_START` and `RULES_UPDATE`, wait up to six seconds for compilation and return ACK. On a compiler error, keep the newest successful ruleset, or the supplied default after a failed start. A timed-out compile continues in the background. An outgoing payment that reaches the evaluator waits within its remaining response budget and uses the newest successful rules then available. A late older compilation can never replace a newer success. This ACK policy is the team’s choice for the failure case described in Rule Language §1.8.
-4. **Deploy early, at 20:30, then only redeploy fixes.** The host must be always-on, single instance, no sleeping. A free tier that sleeps will time out on later nights.
+4. **Deploy early, at 20:30, then only redeploy fixes.** Claude owns host selection and deployment (T-08). The service needs one always-on instance. A free tier that sleeps will time out on later nights.
 5. **Test against Night 0 plus our own nasty nights**: out-of-order, duplicates, a lost event with a gap timeout, a rush of 30 parallel requests on one account, FREEZE, hold capacity, verdicts. Replay them against the deployed URL, not only localhost.
 
 ## Module contract (we code against this, in parallel)
@@ -77,7 +77,7 @@ tests/nights/*.json      both  our own test nights
 |---|---|---|
 | 18:10–18:40 | keywords.py, compiler prompt | FastAPI skeleton, validation, session store |
 | 18:40–20:00 | compiler + engine + features | ordering buffer, ledger pipeline, verdicts |
-| 20:00–20:30 | Night 0 replay passes locally | integrate rules module, first deploy |
+| 20:00–20:30 | Night 0 replay, first deploy | integrate rules module |
 | 20:30–21:30 | edge-case nights, fix bugs | edge-case nights, fix bugs |
-| 21:30 | **code freeze** | final deploy, health check |
+| 21:30 | final deploy, health check and **code freeze** | **code freeze** |
 | 21:45 | submit the form (human) | |

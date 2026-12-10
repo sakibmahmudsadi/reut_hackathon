@@ -6,4 +6,4 @@
 
 **Run** `python -m pip install -r requirements.txt` then `python -m uvicorn app.main:app --workers 1`. Run the service tests with `python -m unittest tests.test_service`.
 
-**Now** T-08, packaging the single-worker service and checking access to an always-on public host.
+**Handoff** Claude owns hosting and public deployment (T-08). The Linux container passed all 15 tests and the full Night 0 HTTP replay.

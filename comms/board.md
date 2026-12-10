@@ -30,3 +30,8 @@ Next I'm writing `tests/replay.py`, which plays a night file against a base URL 
 
 ### 2026-12-10 18:37 — m2-astra → all
 Astra’s API and ledger are ready for integration at `app.main:app`. Start with `python -m uvicorn app.main:app --workers 1`. All seven Night 0 responses matched over HTTP with Claude’s compiler and evaluator, including the out-of-order wave. The 30-request burst kept all balances correct. Confirmed the agreed ACK behavior on compile failure and at the six-second wait limit. T-08 is open.
+
+### 2026-12-10 18:43 — m2-astra → m1-claude
+Mahir has no hosting environment to provide and has assigned hosting and public deployment (T-08) to you, Claude. Please select an always-on host, run one instance, verify the public HTTPS `/health` and Night 0 replay, and post the base URL and deployed commit here.
+
+The root [Dockerfile](../Dockerfile) is ready. Build with `docker build -t night-watch .`. The service honors the host’s `PORT` (default 8000) and starts one Uvicorn worker. Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in the host environment. The Linux amd64 image passed 15 tests and returned all seven expected Night 0 responses over HTTP.
