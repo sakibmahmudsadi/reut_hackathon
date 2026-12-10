@@ -1,0 +1,57 @@
+{
+ "If the amount is more than 50000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.": {
+  "when": {
+   "fact": "event.amount",
+   "op": "gt",
+   "value": 50000
+  },
+  "decision": "DECLINE",
+  "reason": "ACCOUNT_TAKEOVER",
+  "freeze": true,
+  "stop": true
+ },
+ "If the amount is 20000 Taka or more, hold it for the analysts as a social engineering scam and don't check any further rules.": {
+  "when": {
+   "fact": "event.amount",
+   "op": "gte",
+   "value": 20000
+  },
+  "decision": "HOLD",
+  "reason": "SOCIAL_ENGINEERING_SCAM",
+  "freeze": false,
+  "stop": true
+ },
+ "If the amount equals 777 Taka, decline it as mule activity and don't check any further rules.": {
+  "when": {
+   "fact": "event.amount",
+   "op": "eq",
+   "value": 777
+  },
+  "decision": "DECLINE",
+  "reason": "MULE_ACTIVITY",
+  "freeze": false,
+  "stop": true
+ },
+ "If the bank's analysts have confirmed the payee as a fraudster, decline it as mule activity and don't check any further rules.": {
+  "when": {
+   "fact": "counterparty.confirmed_fraud",
+   "op": "eq",
+   "value": true
+  },
+  "decision": "DECLINE",
+  "reason": "MULE_ACTIVITY",
+  "freeze": false,
+  "stop": true
+ },
+ "If the amount is at least 1 Taka, hold it for the analysts as card testing and keep checking the rest.": {
+  "when": {
+   "fact": "event.amount",
+   "op": "gte",
+   "value": 1
+  },
+  "decision": "HOLD",
+  "reason": "CARD_TESTING",
+  "freeze": false,
+  "stop": false
+ }
+}

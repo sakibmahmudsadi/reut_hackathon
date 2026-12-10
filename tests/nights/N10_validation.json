@@ -1,0 +1,666 @@
+{
+ "night": "N10_validation",
+ "title": "One problem per invalid event; invalid events take no seq turn",
+ "path": "main",
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "S-T10-NOSTART",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   },
+   "note": "no SESSION_START for this session"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-211",
+       "customer_id": "C-211",
+       "balance": 10000
+      }
+     ],
+     "rules": {
+      "version": "T-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-DEC",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is more than 50000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-HOLD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is 20000 Taka or more, hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "R-DEC2",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount equals 777 Taka, decline it as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session start"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   },
+   "note": "amount absent"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": null,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   },
+   "note": "amount null"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": -5,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "negative amount"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 0,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "zero amount"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": "1000",
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "amount is a string"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 10.5,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "amount not an integer"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "SWIFT",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "unknown rail"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10 22:10",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   },
+   "note": "malformed timestamp"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "WIRE",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   },
+   "note": "unknown event type"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-999",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   },
+   "note": "account not in config"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "INTERNAL",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "A-998",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   },
+   "note": "INTERNAL payee not in config"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   },
+   "note": "customer block absent"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "CARD_TXN",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "card_id": "K-211",
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   },
+   "note": "card payment without merchant"
+  },
+  {
+   "raw": "{not json",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   },
+   "note": "body is not JSON"
+  },
+  {
+   "raw": "[1, 2, 3]",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   },
+   "note": "JSON but not an object"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    },
+    "extra_field": {
+     "x": 1
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9000,
+    "facts": {}
+   },
+   "note": "valid seq 2 at last; unknown fields ignored"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "received_at": "2026-12-10T22:11:00+06:00",
+    "customer": {
+     "id": "C-211",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-211",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-211",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    },
+    "memo": null
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8000,
+    "facts": {}
+   },
+   "note": "memo null is allowed"
+  },
+  {
+   "event": {
+    "session_id": "S-T10",
+    "seq": 4,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session end"
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "night": "N01_ledger_freeze",
+ "title": "Approve, hold, decline+freeze, frozen account, credit into frozen account",
+ "path": "main",
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-201",
+       "customer_id": "C-201",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "T-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-DEC",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is more than 50000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-HOLD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is 20000 Taka or more, hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "R-DEC2",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount equals 777 Taka, decline it as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session start"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-201",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-500",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 90000,
+    "facts": {}
+   },
+   "note": "small transfer approved and debited"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 3,
+    "type": "MFS_CASHOUT",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "received_at": "2026-12-10T22:11:00+06:00",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-201",
+    "amount": 25000,
+    "agent_id": "AG-1",
+    "geo": "Rajshahi"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 65000,
+    "facts": {}
+   },
+   "note": "HOLD reserves the amount"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 4,
+    "type": "CARD_TXN",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "received_at": "2026-12-10T22:12:00+06:00",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-201",
+    "amount": 60000,
+    "card_id": "K-201",
+    "merchant": {
+     "id": "M-1",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-DEC"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-201"
+     }
+    ],
+    "balance_after": 65000,
+    "facts": {}
+   },
+   "note": "DECLINE with freeze rule -> FREEZE action, no debit"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 5,
+    "type": "BILL_PAY",
+    "ts": "2026-12-10T22:13:00+06:00",
+    "received_at": "2026-12-10T22:13:00+06:00",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-201",
+    "amount": 100,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 65000
+   },
+   "note": "frozen account declined at step 2"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 6,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:14:00+06:00",
+    "received_at": "2026-12-10T22:14:00+06:00",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-201",
+    "amount": 50000,
+    "source": "Byte Corp"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 115000
+   },
+   "note": "money in is credited even when frozen"
+  },
+  {
+   "event": {
+    "session_id": "S-T01",
+    "seq": 7,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session end"
+  }
+ ]
+}

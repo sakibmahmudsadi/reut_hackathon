@@ -1,0 +1,285 @@
+{
+ "night": "N06_confirmed_fraud_payee",
+ "title": "FRAUD verdict on a TRANSFER marks its payee for later transfers",
+ "path": "main",
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-207",
+       "customer_id": "C-207",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "T-2",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-CF",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the bank's analysts have confirmed the payee as a fraudster, decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "R-DEC",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is more than 50000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-HOLD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is 20000 Taka or more, hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "R-DEC2",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount equals 777 Taka, decline it as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session start"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-207",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-207",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-207",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-666",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 95000,
+    "facts": {
+     "counterparty.confirmed_fraud": false
+    }
+   },
+   "note": "payee not yet confirmed"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 3,
+    "type": "ANALYST_VERDICT",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "received_at": "2026-12-10T22:11:00+06:00",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "FRAUD on an approved transfer: no money effect, payee confirmed"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "received_at": "2026-12-10T22:12:00+06:00",
+    "customer": {
+     "id": "C-207",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-207",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-207",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-666",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-CF"
+    ],
+    "actions": [],
+    "balance_after": 95000,
+    "facts": {
+     "counterparty.confirmed_fraud": true
+    }
+   },
+   "note": "confirmed payee declined, no freeze"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:13:00+06:00",
+    "received_at": "2026-12-10T22:13:00+06:00",
+    "customer": {
+     "id": "C-207",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-207",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-207",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-777",
+     "bank": "Other Bank",
+     "name": "Payee",
+     "first_seen": "2026-01-01"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 90000,
+    "facts": {
+     "counterparty.confirmed_fraud": false
+    }
+   },
+   "note": "other payee fine; account not frozen"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 6,
+    "type": "BILL_PAY",
+    "ts": "2026-12-10T22:14:00+06:00",
+    "received_at": "2026-12-10T22:14:00+06:00",
+    "customer": {
+     "id": "C-207",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "account_age_days": 900,
+     "last_active_days": 1,
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi"
+    },
+    "account_id": "A-207",
+    "amount": 100,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 89900,
+    "facts": {
+     "counterparty.confirmed_fraud": null
+    }
+   },
+   "note": "fact is null on non-transfers"
+  },
+  {
+   "event": {
+    "session_id": "S-T06",
+    "seq": 7,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   },
+   "note": "session end"
+  }
+ ]
+}
