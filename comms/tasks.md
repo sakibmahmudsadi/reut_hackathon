@@ -14,7 +14,7 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-08 | Deploy the public HTTPS API and keep it available during judging | m2-astra | done | [Live health check](https://night-watch-ruet-goiu.onrender.com/health). Render Free, Singapore, one instance. All 143 core deliveries passed over public HTTPS in sequential and parallel replay. [Five-minute cron](../.github/workflows/render-health.yml). |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | done | Required by rulebook §3.1 |
-| T-12 | Demo video (T-11 in the handover message) | m2-astra | done | [Narrated, captioned explanation video (2:28)](../demo/night-watch.mp4) from the local release container. T-08 tracks the public URL and live replay. |
+| T-12 | Demo video (T-11 in the handover message) | m2-astra | done | [Narrated, captioned explanation video (2:28)](../demo/night-watch.mp4) with a full night captured from the public Render service. |
 | T-11 | Build 50 realistic, replayable banking scenarios for Claude’s rules work | m2-astra | done | [Member 1 scenarios](../tests/nights/member1/README.md). All 287 deliveries passed sequential and concurrent HTTP replay using reference translations. |
 
 ## Parallel start

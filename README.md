@@ -7,7 +7,7 @@ exact rules with language models and evaluates them on every event.
 - `GET /health` → `200 {"status": "ok"}`
 - `POST /decide` → one event of a session (night); the response follows the Problem Statement exactly.
 
-[Watch the captioned demo of a banking night (2 min 28 s)](demo/night-watch.mp4). It follows one customer’s transfers through an approval, a hold and an account freeze on the local release container.
+[Watch the captioned demo of a banking night (2 min 28 s)](demo/night-watch.mp4). It follows one customer’s transfers through an approval, a hold and an account freeze on the public Render API.
 
 ## Team
 
