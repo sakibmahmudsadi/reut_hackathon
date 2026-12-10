@@ -14,3 +14,12 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-08 | Deploy to an always-on HTTPS host | m2-astra + human | todo | Must not sleep; must stay unchanged until 14 Dec 10 PM |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | todo | Required by rulebook §3.1 |
+
+## Parallel start
+
+- **Claude (T-02, T-05, T-07, T-09, T-10)** owns `app/rules/`, the replay runner and README. Start with the Night 0 rules and the four facts used at seq 6. Rule Language §1.7 provides the compiled examples for testing the evaluator and features while live compiler credentials are pending.
+- **Astra (T-01, T-03, T-04, T-06, T-08)** owns FastAPI, session state, ordering, ledger and deployment with the human. Start with `GET /health`, then send a session start and an outgoing transfer through `POST /decide`. Use a test double for the rules package so the API and ledger tests can run immediately.
+
+Use the [module contract in strategy.md](strategy.md#module-contract-we-code-against-this-in-parallel). Astra passes the ordered session history, current event and available balance before the debit. Claude returns the provisional decision, ordered reasons and matches, freeze flag and facts. Astra applies hold capacity and final money effects, then caches the response.
+
+**First joint check.** Claude’s runner sends all seven Night 0 deliveries to Astra’s local service, with seq 4 sent before seq 3 while both requests are in flight. After the rule update at seq 5, the ৳15,000 transfer at seq 6 should return `HOLD`, `ACCOUNT_TAKEOVER`, `R-ATO-03`, all four expected facts and ৳65,000 available. Compare each delivery with the [practice fixture](../problem_set/Night_Watch_Night_0.json).
