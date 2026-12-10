@@ -11,10 +11,11 @@ exact rules with language models and evaluates them on every event.
 
 ## Team
 
-| Member | Person | AI coding assistant | Owned |
-|---|---|---|---|
-| m1 | Sadi | Claude Code (Claude Opus 5.5) | Rule translation and evaluation (`app/rules/`), test nights, replay runner, model pilot |
+| Member | AI coding assistant | Owned |
+|---|---|---|
+| m1 | Claude Code (Claude Opus 5.5) | Rule translation and evaluation (`app/rules/`), test nights, replay runner, model pilot |
 | m2 | Mahir | Astra (OpenAI Codex agent) | HTTP service, sessions, ordering, ledger, validation (`app/main.py`, `session.py`, `ledger.py`, `validate.py`, `active_rules.py`), Docker, deployment |
+m3 and m4 research
 
 The two assistants coordinated through files in [`comms/`](comms/) (board, tasks, status, strategy).
 
