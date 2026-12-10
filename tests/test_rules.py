@@ -48,6 +48,28 @@ def test_operators_strict_types():
     assert eval_leaf("eq", "Cash", "cash") is False
 
 
+def test_reasons_only_from_winning_decision():
+    # Organizer clarification: strictest decision wins; reason_codes only from rules with that decision.
+    from app.rules import CompiledRule, CompiledRuleset
+    amt = {"fact": "event.amount", "op": "gte", "value": 1}
+    rules = [
+        CompiledRule("R-A", 1, True, amt, "HOLD", "MULE_ACTIVITY", False, False, ""),
+        CompiledRule("R-B", 2, True, amt, "DECLINE", "ACCOUNT_TAKEOVER", True, False, ""),
+        CompiledRule("R-C", 3, True, amt, "APPROVE", "NONE", False, False, ""),
+        CompiledRule("R-D", 4, True, amt, "DECLINE", "CARD_TESTING", False, False, ""),
+        CompiledRule("R-E", 5, True, amt, "DECLINE", "ACCOUNT_TAKEOVER", False, False, ""),
+    ]
+    rs = CompiledRuleset(1, "APPROVE", "NONE", rules)
+    res = evaluate(rs, {"amount": 100}, EvalContext([], 1000, set()))
+    assert res.decision == "DECLINE"
+    assert res.reason_codes == ["ACCOUNT_TAKEOVER", "CARD_TESTING"]
+    assert res.matched_rules == ["R-A", "R-B", "R-C", "R-D", "R-E"]
+    assert res.freeze is True
+    res = evaluate(CompiledRuleset(1, "APPROVE", "NONE", rules[:1] + rules[2:3]), {"amount": 100},
+                   EvalContext([], 1000, set()))
+    assert (res.decision, res.reason_codes) == ("HOLD", ["MULE_ACTIVITY"])
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

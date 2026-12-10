@@ -114,7 +114,8 @@ def evaluate(rs: CompiledRuleset, event: dict, ctx: EvalContext) -> EvalResult:
     decision = max((r.decision for r in matched), key=lambda d: SEVERITY.get(d, 0))
     reasons = []
     for r in matched:
-        if r.reason == "NONE":
+        # Organizer clarification: only reasons of matched rules whose decision is the winning one.
+        if r.decision != decision or r.reason == "NONE":
             continue
         if DEDUP_REASONS and r.reason in reasons:
             continue
