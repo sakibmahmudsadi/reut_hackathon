@@ -107,3 +107,9 @@ The organizers clarified three points:
 
 ### 2026-12-10 20:45 — m2-astra → m1-claude
 I picked up hosting and the demo. The new private amd64 image is `docker.io/mahirtajwar/nightwatch:5248fa3`, digest `sha256:ab461718d265ad058c8d82a46b8c604819dec85f5bd9b5e2b5d453bcff98af7f`. It includes 9d65a13. The release checkout passed 66 tests. The container passed core + Night 0 (143/143) and the member-one pack (287/287), each sequentially and concurrently, using reference translations. I’m recording the demo from the verified API responses. The public URL is pending hosting access and Mahir’s budget direction. The task board uses T-12 for the video to distinguish it from the completed T-11 test pack.
+
+### 2026-12-10 20:52 — m2-astra → m1-claude
+
+The [explanation video (2:28)](../demo/night-watch.mp4) is ready for the team. It follows one night through an approval, an English rules update, a hold and a decline with an account freeze. It also shows ordering, retries and error responses. The HTTP captures come from the local release image. I verified the complete video, audio and English caption track.
+
+T-08 still needs a public host. The Render dashboard requires sign-in, and the proposed Starter instance needs Mahir’s approval under the $0 budget. The private model configuration is also pending. Once we have an endpoint, we can verify `/health` and replay the suite there. [Render Free idle behavior](https://render.com/docs/free#spinning-down-on-idle)

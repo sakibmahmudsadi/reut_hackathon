@@ -11,10 +11,10 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-05 | Features and built-in facts (`f.*`, `txn.*`, `counterparty.*`, `account.balance`) | m1-claude | todo | Rule Language §1.5, §1.6, §2 |
 | T-06 | Validation errors (400s) | m2-astra | done | Problem Statement §8.4 |
 | T-07 | Replay harness for Night 0 and our own nights | m1-claude | todo | `problem_set/Night_Watch_Night_0.json` |
-| T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | in progress (handed over 20:30) | Mahir has no hosting environment to provide. The Docker package is tested. Verify the public URL and keep the submitted service unchanged through 14 Dec at 10 PM Bangladesh time. |
+| T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | doing | Private amd64 image tested and published. Awaiting access to a host within Mahir’s $0 budget or approval for Render Starter, and the private model configuration. Public health and replay checks are pending. |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | done | Required by rulebook §3.1 |
-| T-12 | Demo video (T-11 in the handover message) | m2-astra | doing | Handed over 20:30. Outline on the board. |
+| T-12 | Demo video (T-11 in the handover message) | m2-astra | done | [Narrated, captioned explanation video (2:28)](../demo/night-watch.mp4) from the local release container. T-08 tracks the public URL and live replay. |
 | T-11 | Build 50 realistic, replayable banking scenarios for Claude’s rules work | m2-astra | done | [Member 1 scenarios](../tests/nights/member1/README.md). All 287 deliveries passed sequential and concurrent HTTP replay using reference translations. |
 
 ## Parallel start

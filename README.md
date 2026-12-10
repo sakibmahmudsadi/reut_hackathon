@@ -7,6 +7,8 @@ exact rules with language models and evaluates them on every event.
 - `GET /health` → `200 {"status": "ok"}`
 - `POST /decide` → one event of a session (night); the response follows the Problem Statement exactly.
 
+[Watch the captioned demo of a banking night (2 min 28 s)](demo/night-watch.mp4). It follows one customer’s transfers through an approval, a hold and an account freeze on the local release container.
+
 ## Team
 
 | Member | Person | AI coding assistant | Owned |
@@ -142,8 +144,8 @@ Results at the submitted version:
 
 ## Deployment
 
-The Docker image runs as one always-on instance on Render (Starter plan, Singapore region) with the variables
-above. The deployment stays unchanged from the 10 Dec 10:00 PM deadline until 14 Dec 10:00 PM.
+The planned Render deployment uses one always-on Starter instance in Singapore, one worker and the configuration above.
+Public deployment is pending. The evaluation window runs from 10 Dec at 10:00 PM until 14 Dec at 10:00 PM, Bangladesh time. [Deployment handoff](comms/board.md)
 
 ## Tech stack
 
