@@ -11,7 +11,7 @@ Tie rule: the final answer is whichever of the two translations the tie-breaker 
 if it agrees with neither, the tie-breaker's answer.
 
 Other env vars: LLM_BASE_URL, LLM_API_KEY, LLM_TIMEOUT (s per call, default 5),
-LLM_MAX_TOKENS (default 1500), LLM_TIE_MAX_TOKENS (default 4000), RULE_CACHE_PATH.
+LLM_MAX_TOKENS (default 4000), LLM_TIE_MAX_TOKENS (default 4000), RULE_CACHE_PATH.
 """
 import asyncio
 import json
@@ -35,7 +35,11 @@ def _load_dotenv():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+                v = v.strip().strip('"').strip("'")
+                if v:   # a filled-in .env value wins over a stale machine-level variable
+                    os.environ[k.strip()] = v
+                else:
+                    os.environ.setdefault(k.strip(), v)
 
 
 _load_dotenv()
@@ -262,7 +266,7 @@ async def _call(endpoint, text: str, extra: str, max_tokens: int) -> dict:
 
 async def run_role(role: str, primary: str, text: str, extra: str = "", max_tokens: int | None = None):
     """Try the role's chain until one model returns a valid rule. Returns (rule, model) or (None, None)."""
-    max_tokens = max_tokens or int(_env("LLM_MAX_TOKENS", "1500"))
+    max_tokens = max_tokens or int(_env("LLM_MAX_TOKENS", "4000"))
     for endpoint in _role_chain(role, primary):
         try:
             return await _call(endpoint, text, extra, max_tokens), endpoint[2]
