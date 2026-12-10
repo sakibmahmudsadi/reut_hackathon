@@ -1,0 +1,240 @@
+{
+  "night": "M1-08",
+  "title": "A customer pays the electricity bill after signing in successfully. The sender has no failed login tonight.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 2,
+        "type": "PASSWORD_RESET",
+        "ts": "2026-12-11T00:20:00+06:00",
+        "received_at": "2026-12-11T00:20:00+06:00",
+        "method": "CALL_CENTER",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 3,
+        "type": "LOGIN",
+        "ts": "2026-12-11T00:28:00+06:00",
+        "received_at": "2026-12-11T00:28:00+06:00",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "success": true,
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 4,
+        "type": "LOGIN",
+        "ts": "2026-12-11T00:29:30+06:00",
+        "received_at": "2026-12-11T00:29:30+06:00",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "success": false,
+        "customer": {
+          "id": "C-202",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 5,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "R1",
+              "priority": 10,
+              "enabled": true,
+              "text": "If the time in minutes since this customer’s latest failed login is missing or null, approve it with no fraud reason, and don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 6,
+        "type": "BILL_PAY",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 1700,
+        "biller_category": "ELECTRICITY",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 98300,
+        "facts": {
+          "f.mins_since_fail": null
+        },
+        "matched_rules": [
+          "R1"
+        ],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The payment matched R1 with reason NONE."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-08",
+        "seq": 7,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:46+06:00",
+        "received_at": "2026-12-11T00:31:46+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}

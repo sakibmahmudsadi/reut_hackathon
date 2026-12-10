@@ -1,0 +1,210 @@
+{
+  "night": "M1-47",
+  "title": "Two same-priority desk rules match in ID order; the second ends evaluation. The later enabled rule’s fact is reported, and the disabled rule’s fact stays out.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-47",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-47",
+        "seq": 2,
+        "type": "SIM_SWAP",
+        "ts": "2026-12-11T00:28:00+06:00",
+        "received_at": "2026-12-11T00:28:00+06:00",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-47",
+        "seq": 3,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "B-freeze",
+              "priority": 10,
+              "enabled": true,
+              "text": "If the payment amount is at least 15000 Taka, decline it as an account takeover, and freeze the account, and don’t check any further rules."
+            },
+            {
+              "id": "A-review",
+              "priority": 10,
+              "enabled": true,
+              "text": "If the customer’s latest SIM swap was 5 minutes ago or less, hold it for the analysts as an account takeover, and keep checking the rest."
+            },
+            {
+              "id": "C-night",
+              "priority": 20,
+              "enabled": true,
+              "text": "If the hour on the Dhaka clock for this payment is equal to 0, hold it for the analysts as a social engineering scam, and don’t check any further rules."
+            },
+            {
+              "id": "D-retired",
+              "priority": 1,
+              "enabled": false,
+              "text": "If the account’s available balance just before this payment is at least 50000 Taka, hold it for the analysts as mule activity, and don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-47",
+        "seq": 4,
+        "type": "TRANSFER",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 15000,
+        "rail": "NPSB",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "counterparty": {
+          "account_id": "X-market",
+          "bank": "Example Bank",
+          "name": "Market Cooperative",
+          "first_seen": null
+        },
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "balance_after": 100000,
+        "facts": {
+          "f.mins_since_sim_swap": 2,
+          "txn.hour": 0
+        },
+        "matched_rules": [
+          "A-review",
+          "B-freeze"
+        ],
+        "reason_codes": [
+          "ACCOUNT_TAKEOVER"
+        ],
+        "actions": [
+          {
+            "type": "FREEZE",
+            "account_id": "A-101"
+          }
+        ],
+        "explanation": "The payment matched A-review, B-freeze with reason ACCOUNT_TAKEOVER."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-47",
+        "seq": 5,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:44+06:00",
+        "received_at": "2026-12-11T00:31:44+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}

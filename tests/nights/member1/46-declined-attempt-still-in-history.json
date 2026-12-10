@@ -1,0 +1,190 @@
+{
+  "night": "M1-46",
+  "title": "An unfunded transfer attempt was declined. A rule introduced afterward still counts that attempt before evaluating a small payment.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-46",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-46",
+        "seq": 2,
+        "type": "TRANSFER",
+        "ts": "2026-12-11T00:20:00+06:00",
+        "received_at": "2026-12-11T00:20:00+06:00",
+        "amount": 120000,
+        "rail": "NPSB",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "counterparty": {
+          "account_id": "X-market",
+          "bank": "Example Bank",
+          "name": "Market Cooperative",
+          "first_seen": null
+        },
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "balance_after": 100000,
+        "matched_rules": [],
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "actions": [],
+        "explanation": "The available balance was too low to fund this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-46",
+        "seq": 3,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "R1",
+              "priority": 10,
+              "enabled": true,
+              "text": "If the same account made at least 1 earlier outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 10 minutes before this one, hold it for the analysts as an account takeover, and don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-46",
+        "seq": 4,
+        "type": "BILL_PAY",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 300,
+        "biller_category": "ELECTRICITY",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "HOLD",
+        "balance_after": 99700,
+        "facts": {
+          "f.out_count_10m": 1
+        },
+        "matched_rules": [
+          "R1"
+        ],
+        "reason_codes": [
+          "ACCOUNT_TAKEOVER"
+        ],
+        "actions": [],
+        "explanation": "The payment matched R1 with reason ACCOUNT_TAKEOVER."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-46",
+        "seq": 5,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:44+06:00",
+        "received_at": "2026-12-11T00:31:44+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}

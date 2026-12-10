@@ -36,3 +36,5 @@ To change or add a night, edit `tests/make_nights.py`, then run `python -m tests
 | N11 | two nights at once with the same account ids stay separate |
 | N12 | rush hour: 30 payments from one account sent at once, exactly 20 fit |
 | N13 | verdicts on non-money / future / declined events, DECLINE without freeze, non-money events ACK |
+
+The [Member 1 rules scenarios](member1/README.md) add 50 banking nights with a separate reference translation cache and commands for live compiler checks.

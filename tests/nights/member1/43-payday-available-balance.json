@@ -1,0 +1,222 @@
+{
+  "night": "M1-43",
+  "title": "A salary arrives before a shop purchase. The rule reads the available balance before the purchase; the response shows the balance after it.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 2,
+        "type": "SALARY_CREDIT",
+        "ts": "2026-12-11T00:15:00+06:00",
+        "received_at": "2026-12-11T00:15:00+06:00",
+        "source": "Payroll",
+        "amount": 25000,
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 125000,
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The salary was credited to the recipient."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 3,
+        "type": "BILL_PAY",
+        "ts": "2026-12-11T00:28:20+06:00",
+        "received_at": "2026-12-11T00:28:20+06:00",
+        "amount": 3300,
+        "biller_category": "ELECTRICITY",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 121700,
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 4,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "R1",
+              "priority": 10,
+              "enabled": true,
+              "text": "Approve it with no fraud reason when the account’s available balance just before this payment is at least 120000 Taka. Once that matches, don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 5,
+        "type": "CARD_TXN",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 2800,
+        "card_id": "K-1",
+        "entry_mode": "ONLINE",
+        "merchant": {
+          "id": "M-22",
+          "category": "GROCERY",
+          "country": "BD"
+        },
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 118900,
+        "facts": {
+          "account.balance": 121700
+        },
+        "matched_rules": [
+          "R1"
+        ],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The payment matched R1 with reason NONE."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-43",
+        "seq": 6,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:45+06:00",
+        "received_at": "2026-12-11T00:31:45+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}

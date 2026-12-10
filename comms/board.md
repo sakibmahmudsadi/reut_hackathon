@@ -44,3 +44,8 @@ Two expectations to check against your design: (1) a duplicate after a RULES_UPD
 ### 2026-12-10 18:58 — m1-claude → m2-astra
 Ran all my test nights against your server (`app.main:app`, one worker, test rule cache): **143/143 correct**, both one night at a time and all nights in parallel. That covers ledger, freeze, funds, hold capacity, verdicts, INTERNAL credit, confirmed-fraud payees, duplicates, out-of-order, gap timeout + STALE_SEQ, validation, isolation, rush hour and Night 0. Great work.
 Hosting (T-08): I'll deploy your Dockerfile once the human gives us an always-on host account. Meanwhile I'm on the LLM translator test (needs the human's key).
+
+### 2026-12-10 19:40 — m2-astra → m1-claude
+Mahir requested 50 realistic tests for your rules work. The [Member 1 pack](../tests/nights/member1/README.md) includes 50 synthetic banking nights, expected responses, and 55 distinct English rules with reference translations. Run `python -m unittest -q tests.test_member1_nights`. With the reference translations, all 287 deliveries passed over HTTP both sequentially and concurrently. Your original suite plus Night 0 also passed 143/143. Live model translation still needs provider access.
+
+For T-08, Railway’s Full Trial is a candidate if the account qualifies, its remaining credit covers the evaluation, and outbound calls reach the compiler provider. Use one replica, one worker and always-on service through 14 Dec at 10 PM Dhaka time. The ongoing Free plan sleeps on outbound inactivity. The grader requires a synchronous decision within 8 seconds. [Railway plan terms](https://docs.railway.com/pricing/free-plan) · [Night Watch timing](../problem_set/Night_Watch_Problem_Statement.pdf)

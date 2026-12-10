@@ -1,0 +1,218 @@
+{
+  "night": "M1-24",
+  "title": "A second cash-out occurs just outside the ten-minute window; another customer’s recent withdrawal is irrelevant.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 2,
+        "type": "MFS_CASHOUT",
+        "ts": "2026-12-11T00:19:59+06:00",
+        "received_at": "2026-12-11T00:19:59+06:00",
+        "amount": 2500,
+        "agent_id": "AG-1",
+        "geo": "Dhaka",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 97500,
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 3,
+        "type": "MFS_CASHOUT",
+        "ts": "2026-12-11T00:29:10+06:00",
+        "received_at": "2026-12-11T00:29:10+06:00",
+        "amount": 700,
+        "agent_id": "AG-1",
+        "geo": "Dhaka",
+        "customer": {
+          "id": "C-202",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-202"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 99300,
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 4,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "R1",
+              "priority": 10,
+              "enabled": true,
+              "text": "If the same account made at least 1 earlier MFS cash-out in the 10 minutes before this one, hold it for the analysts as mule activity, and don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 5,
+        "type": "MFS_CASHOUT",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 1800,
+        "agent_id": "AG-1",
+        "geo": "Dhaka",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 95700,
+        "facts": {
+          "f.cashouts_10m": 0
+        },
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-24",
+        "seq": 6,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:45+06:00",
+        "received_at": "2026-12-11T00:31:45+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}

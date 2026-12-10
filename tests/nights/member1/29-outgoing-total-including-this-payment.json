@@ -1,0 +1,231 @@
+{
+  "night": "M1-29",
+  "title": "A transfer crosses a rolling ৳10000 threshold only when combined with a card payment and utility bill.",
+  "path": "main",
+  "waves": [],
+  "deliveries": [
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 1,
+        "type": "SESSION_START",
+        "ts": "2026-12-10T20:53:20+06:00",
+        "received_at": "2026-12-10T20:53:20+06:00",
+        "config": {
+          "night_start": "2026-12-10T20:53:20+06:00",
+          "night_end": "2026-12-11T01:30:00+06:00",
+          "hold_capacity_per_hour": 4,
+          "gap_timeout_ms": 1500,
+          "accounts": [
+            {
+              "account_id": "A-101",
+              "customer_id": "C-101",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-202",
+              "customer_id": "C-202",
+              "balance": 100000
+            },
+            {
+              "account_id": "A-303",
+              "customer_id": "C-303",
+              "balance": 100000
+            }
+          ],
+          "rules": {
+            "version": "opening",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 2,
+        "type": "CARD_TXN",
+        "ts": "2026-12-11T00:00:00+06:00",
+        "received_at": "2026-12-11T00:00:00+06:00",
+        "amount": 2800,
+        "card_id": "K-1",
+        "entry_mode": "ONLINE",
+        "merchant": {
+          "id": "M-22",
+          "category": "GROCERY",
+          "country": "BD"
+        },
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 97200,
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 3,
+        "type": "BILL_PAY",
+        "ts": "2026-12-11T00:25:00+06:00",
+        "received_at": "2026-12-11T00:25:00+06:00",
+        "amount": 1200,
+        "biller_category": "ELECTRICITY",
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "balance_after": 96000,
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ],
+        "actions": [],
+        "explanation": "The ruleset default applied to this payment."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 4,
+        "type": "RULES_UPDATE",
+        "ts": "2026-12-11T00:29:59+06:00",
+        "received_at": "2026-12-11T00:29:59+06:00",
+        "rules": {
+          "version": "desk",
+          "default": {
+            "decision": "APPROVE",
+            "reason": "NONE"
+          },
+          "rules": [
+            {
+              "id": "R1",
+              "priority": 10,
+              "enabled": true,
+              "text": "Hold it for the analysts as mule activity when the sum of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the last 30 minutes, including this payment, is at least 10000 Taka. Once that matches, don’t check any further rules."
+            }
+          ]
+        }
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 5,
+        "type": "TRANSFER",
+        "ts": "2026-12-11T00:30:00+06:00",
+        "received_at": "2026-12-11T00:30:00+06:00",
+        "amount": 6000,
+        "rail": "NPSB",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "counterparty": {
+          "account_id": "X-market",
+          "bank": "Example Bank",
+          "name": "Market Cooperative",
+          "first_seen": null
+        },
+        "customer": {
+          "id": "C-101",
+          "segment": "SALARIED",
+          "age_band": "26-35",
+          "account_age_days": 1200,
+          "last_active_days": 2,
+          "avg_monthly_out": 40000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-101"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "HOLD",
+        "balance_after": 90000,
+        "facts": {
+          "f.out_sum_30m_inc": 10000
+        },
+        "matched_rules": [
+          "R1"
+        ],
+        "reason_codes": [
+          "MULE_ACTIVITY"
+        ],
+        "actions": [],
+        "explanation": "The payment matched R1 with reason MULE_ACTIVITY."
+      }
+    },
+    {
+      "event": {
+        "session_id": "M1-29",
+        "seq": 6,
+        "type": "SESSION_END",
+        "ts": "2026-12-11T00:31:45+06:00",
+        "received_at": "2026-12-11T00:31:45+06:00"
+      },
+      "wave": "seq",
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    }
+  ]
+}
