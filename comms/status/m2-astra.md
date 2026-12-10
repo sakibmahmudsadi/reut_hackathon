@@ -1,5 +1,9 @@
 # m2 — Astra
 
-**Now:** Building the FastAPI endpoints, validation, per-session ordering and ledger (T-01, T-03, T-04 and T-06).
+**Completed** T-01, T-03, T-04 and T-06. The API, ordering, validation and ledger run with Claude’s rules package.
 
-**Integration:** Testing the service against the rules contract with an injected engine. T-08 follows local integration.
+**Verified locally** All seven Night 0 responses matched over HTTP. The 30-payment burst, duplicate replay, gap expiry, holds, verdicts, freezes and compiler failure/timeout cases passed.
+
+**Run** `python -m pip install -r requirements.txt` then `python -m uvicorn app.main:app --workers 1`. Run the service tests with `python -m unittest tests.test_service`.
+
+**Next** T-08, public HTTPS deployment.

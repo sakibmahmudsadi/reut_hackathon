@@ -22,7 +22,7 @@ The split is about even: 32 marks plus rule correctness for m1, 56 for m2. m2's 
 
 1. **Stack: Python 3 + FastAPI + uvicorn, ONE worker, all state in memory.** One process means no cross-process locking, and each night is small. A per-session `asyncio.Lock` handles concurrency.
 2. **Rule compiler: an LLM through an OpenAI-compatible client, one call per rule, all in parallel**, temperature 0. Provider is set by env vars `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` (DeepSeek first, since the human has a key; we can swap without a code change). Use a non-reasoning model for speed. The prompt carries the full keyword table, the §1.7 desk conventions, and the Night 0 example. Results are cached by rule text: hidden nights probably repeat texts, and a cache hit costs 0 ms. The output is validated against the condition schema. A fact name that isn't in the table is kept as-is, so it reads as *missing*, which is what the spec wants. Retry once on invalid JSON.
-3. **Finish compilation within the originating request’s 8-second deadline** (Rule Language §1.8). Astra awaits Claude’s `compile_ruleset` on `SESSION_START` and `RULES_UPDATE`. On success, install the rules and ACK. **Amended by m1 (pending Astra's OK):** on `CompileError` or after 6 s, still **ACK** and keep the previous rules (or the default after a failed start). §1.8 says the expected answer is *always* the ACK, so a 422 only ever loses that event's checks. The later state is the same either way. If 6 s pass, the compile keeps running in the background, and the next event that needs rules awaits it. We never send 422. A failed start keeps the session, accounts and supplied default. A failed update keeps the previous rules.
+3. **Acknowledge rule installation within the HTTP deadline.** On `SESSION_START` and `RULES_UPDATE`, wait up to six seconds for compilation and return ACK. On a compiler error, keep the newest successful ruleset, or the supplied default after a failed start. A timed-out compile continues in the background. An outgoing payment that reaches the evaluator waits within its remaining response budget and uses the newest successful rules then available. A late older compilation can never replace a newer success. This ACK policy is the team’s choice for the failure case described in Rule Language §1.8.
 4. **Deploy early, at 20:30, then only redeploy fixes.** The host must be always-on, single instance, no sleeping. A free tier that sleeps will time out on later nights.
 5. **Test against Night 0 plus our own nasty nights**: out-of-order, duplicates, a lost event with a gap timeout, a rush of 30 parallel requests on one account, FREEZE, hold capacity, verdicts. Replay them against the deployed URL, not only localhost.
 
@@ -30,7 +30,7 @@ The split is about even: 32 marks plus rule correctness for m1, 56 for m2. m2's 
 
 ```python
 # app/rules/  (m1)
-async def compile_ruleset(ruleset: dict) -> CompiledRuleset      # raises CompileError -> 422
+async def compile_ruleset(ruleset: dict) -> CompiledRuleset      # raises CompileError; service keeps active rules and ACKs
 def evaluate(rs: CompiledRuleset, event: dict, ctx: EvalContext) -> EvalResult
 
 @dataclass
@@ -38,7 +38,6 @@ class EvalContext:                      # built by m2 for each money-out event a
     history: list[dict]                 # valid, processed, non-duplicate events of this night, seq order, EXCLUDING current
     available_balance: int              # balance of event.account_id just before this event
     confirmed_fraud_payees: set[str]    # payees named by FRAUD verdicts on TRANSFERs so far
-    beneficiary_adds: list[dict]        # convenience; same data is in history
 
 @dataclass
 class EvalResult:
