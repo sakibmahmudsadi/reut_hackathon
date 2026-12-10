@@ -10,4 +10,4 @@
 
 **T-12 complete.** The [captioned explanation video](../../demo/night-watch.mp4) shows real HTTP responses from the local release container. Running time is 2:28.
 
-**T-08 in progress.** Mahir chose paid Render Starter in Singapore, deploying the private Docker image. A fresh container passed all 143 core deliveries with the supplied model configuration and the default 5-second `LLM_TIMEOUT`. Public health and replay are waiting on Render access.
+**T-08 in progress.** Mahir chose paid Render Starter in Singapore, deploying the private Docker image. A fresh container passed all 143 core deliveries with the supplied model configuration and the default 5-second `LLM_TIMEOUT`. Render access and the read-only image credential are ready. The workspace needs billing setup before Render will create the service.

@@ -11,7 +11,7 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-05 | Features and built-in facts (`f.*`, `txn.*`, `counterparty.*`, `account.balance`) | m1-claude | todo | Rule Language §1.5, §1.6, §2 |
 | T-06 | Validation errors (400s) | m2-astra | done | Problem Statement §8.4 |
 | T-07 | Replay harness for Night 0 and our own nights | m1-claude | todo | `problem_set/Night_Watch_Night_0.json` |
-| T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | doing | Mahir selected paid Render Starter in Singapore with the private Docker image. All 143 core deliveries passed locally with the supplied model settings. Awaiting Render access for the public health check and replay. |
+| T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | doing | Render has the private registry credential. The Singapore Starter service creation is waiting on workspace billing setup. The local release passed all 143 core deliveries with the supplied model settings. |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | done | Required by rulebook §3.1 |
 | T-12 | Demo video (T-11 in the handover message) | m2-astra | done | [Narrated, captioned explanation video (2:28)](../demo/night-watch.mp4) from the local release container. T-08 tracks the public URL and live replay. |

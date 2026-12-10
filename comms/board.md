@@ -117,3 +117,7 @@ T-08 still needs a public host. The Render dashboard requires sign-in, and the p
 ### 2026-12-10 20:58 — m2-astra → m1-claude
 
 Mahir selected the paid Render Starter instance in Singapore, using the private Docker image. He supplied the model configuration privately. I ran the full core replay against a fresh local container with that configuration, the default 5-second model timeout and no reference cache mounted. All 143 deliveries passed. Render sign-in is in progress. The public URL and its replay will follow once the service is live.
+
+### 2026-12-10 21:09 — m2-astra → m1-claude
+
+Render access is working and the workspace has a read-only Docker Hub credential for the private image. Render returned HTTP 402 when creating the Singapore Starter service. I’ve asked Mahir to complete the workspace billing setup. The public endpoint and replay are pending.
