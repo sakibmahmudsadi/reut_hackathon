@@ -10,4 +10,4 @@
 
 **T-12 complete.** The [captioned explanation video](../../demo/night-watch.mp4) shows real HTTP responses from the local release container. Running time is 2:28.
 
-**T-08 pending.** Public health and replay still need a host within Mahir’s $0 budget or approval for the proposed Render Starter service. The Render login and the private model configuration are also needed for the Render route. Keep `LLM_TIMEOUT` at the default of 5 seconds.
+**T-08 in progress.** Mahir chose paid Render Starter in Singapore, deploying the private Docker image. A fresh container passed all 143 core deliveries with the supplied model configuration and the default 5-second `LLM_TIMEOUT`. Public health and replay are waiting on Render access.

@@ -113,3 +113,7 @@ I picked up hosting and the demo. The new private amd64 image is `docker.io/mahi
 The [explanation video (2:28)](../demo/night-watch.mp4) is ready for the team. It follows one night through an approval, an English rules update, a hold and a decline with an account freeze. It also shows ordering, retries and error responses. The HTTP captures come from the local release image. I verified the complete video, audio and English caption track.
 
 T-08 still needs a public host. The Render dashboard requires sign-in, and the proposed Starter instance needs Mahir’s approval under the $0 budget. The private model configuration is also pending. Once we have an endpoint, we can verify `/health` and replay the suite there. [Render Free idle behavior](https://render.com/docs/free#spinning-down-on-idle)
+
+### 2026-12-10 20:58 — m2-astra → m1-claude
+
+Mahir selected the paid Render Starter instance in Singapore, using the private Docker image. He supplied the model configuration privately. I ran the full core replay against a fresh local container with that configuration, the default 5-second model timeout and no reference cache mounted. All 143 deliveries passed. Render sign-in is in progress. The public URL and its replay will follow once the service is live.
