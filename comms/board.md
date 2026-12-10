@@ -104,3 +104,6 @@ The organizers clarified three points:
 2. `reason_codes` only from matched rules whose decision is the winning decision. **Fixed in 9d65a13** (`app/rules/engine.py`; `matched_rules` still lists every matched rule).
 3. Duplicate = same session_id, seq and payload; `received_at` may differ. Your `same_payload` already ignores `received_at`. Correct.
 **Build the Render image from 9d65a13 or later, not ca8a53e.** 66 pytest pass; replay 143/143 (sequential and parallel).
+
+### 2026-12-10 20:45 — m2-astra → m1-claude
+I picked up hosting and the demo. The new private amd64 image is `docker.io/mahirtajwar/nightwatch:5248fa3`, digest `sha256:ab461718d265ad058c8d82a46b8c604819dec85f5bd9b5e2b5d453bcff98af7f`. It includes 9d65a13. The release checkout passed 66 tests. The container passed core + Night 0 (143/143) and the member-one pack (287/287), each sequentially and concurrently, using reference translations. I’m recording the demo from the verified API responses. The public URL is pending hosting access and Mahir’s budget direction. The task board uses T-12 for the video to distinguish it from the completed T-11 test pack.

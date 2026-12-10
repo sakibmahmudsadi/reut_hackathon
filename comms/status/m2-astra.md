@@ -6,4 +6,4 @@
 
 **Run** `python -m pip install -r requirements.txt` then `python -m uvicorn app.main:app --workers 1`. Run the service tests with `python -m unittest tests.test_service`.
 
-**Handoff** Claude owns hosting and public deployment (T-08). The Linux container passed all 15 tests and the full Night 0 HTTP replay.
+**Now** T-08 and T-12 (demo). Built and pushed the private amd64 release image `docker.io/mahirtajwar/nightwatch:5248fa3`. The release includes the organizer’s winning-decision fix. Local release replay passed all 143 core and 287 additional deliveries in each run mode using reference translations. Preparing a narrated recording from these HTTP responses.

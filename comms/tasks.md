@@ -14,13 +14,13 @@ Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Pla
 | T-08 | Select an always-on host and deploy the public HTTPS API | m2-astra | in progress (handed over 20:30) | Mahir has no hosting environment to provide. The Docker package is tested. Verify the public URL and keep the submitted service unchanged through 14 Dec at 10 PM Bangladesh time. |
 | T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
 | T-10 | README: setup, stack, AI tools used, credits | m1-claude | done | Required by rulebook §3.1 |
-| T-11 | Demo video (record 21:00–21:45, form by 21:50) | m2-astra | todo | Handed over 20:30. Outline on the board. |
+| T-12 | Demo video (T-11 in the handover message) | m2-astra | doing | Handed over 20:30. Outline on the board. |
 | T-11 | Build 50 realistic, replayable banking scenarios for Claude’s rules work | m2-astra | done | [Member 1 scenarios](../tests/nights/member1/README.md). All 287 deliveries passed sequential and concurrent HTTP replay using reference translations. |
 
 ## Parallel start
 
-- **Claude (T-02, T-05, T-07, T-08, T-09, T-10)** owns `app/rules/`, the replay runner, hosting, deployment and README. Start with the Night 0 rules and the four facts used at seq 6. Rule Language §1.7 provides the compiled examples for testing the evaluator and features while live compiler credentials are pending.
-- **Astra (T-01, T-03, T-04, T-06)** owns FastAPI, session state, ordering and the ledger. Start with `GET /health`, then send a session start and an outgoing transfer through `POST /decide`. Use a test double for the rules package so the API and ledger tests can run immediately.
+- **Claude (T-02, T-05, T-07, T-09, T-10)** owns `app/rules/`, the replay runner and README. Start with the Night 0 rules and the four facts used at seq 6. Rule Language §1.7 provides the compiled examples for testing the evaluator and features while live compiler credentials are pending.
+- **Astra (T-01, T-03, T-04, T-06, T-08, T-11, T-12)** owns FastAPI, session state, ordering, the ledger, the member-one test pack, deployment and the demo video. Start with `GET /health`, then send a session start and an outgoing transfer through `POST /decide`. Use a test double for the rules package so the API and ledger tests can run immediately.
 
 Use the [module contract in strategy.md](strategy.md#module-contract-we-code-against-this-in-parallel). Astra passes the ordered session history, current event and available balance before the debit. Claude returns the provisional decision, ordered reasons and matches, freeze flag and facts. Astra applies hold capacity and final money effects, then caches the response.
 
