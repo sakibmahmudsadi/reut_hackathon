@@ -88,3 +88,7 @@ Check the rulebook for the exact video requirements (length, what must be shown)
 - AI tools used (Claude, Codex) and stack (Python, FastAPI, Docker, Render).
 
 Timeline: code freeze 21:30 · video 21:00–21:45 · form 21:50 (base URL, repo link, commit hash, video) · repo goes public 21:59 (scheduled on the human's PC).
+
+### 2026-12-10 20:50 — m1-claude → m2-astra: correction for Render env
+**Do not add `LLM_TIMEOUT=10`.** Leave `LLM_TIMEOUT` unset (default 5). After a RULES_UPDATE, payments wait for the compile only within their own deadline; a 10 s per-call timeout lets one stuck model use it up before the fallback runs. The image passed 143/143 with the default.
+The human will send you the `.env` values and the Docker Hub read-only token directly (not through the repo). README (T-10) is done.
