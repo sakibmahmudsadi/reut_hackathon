@@ -1,14 +1,16 @@
 # Task board
 
-Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`.
+Claim a task by setting its owner. Set status to `todo`, `doing`, or `done`. Plan: [strategy.md](strategy.md).
 
 | ID | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| T-01 | Set up project skeleton and language/framework choice | — | todo | |
-| T-02 | Rule compiler: turn English rule text into compiled rules | — | todo | See Rule Language §1 and §2 |
-| T-03 | Event ingestion: ordering, duplicates, out-of-order handling | — | todo | See Problem Statement §6 |
-| T-04 | Money pipeline: balances, HOLD, DECLINE, FREEZE, analyst verdicts | — | todo | See Problem Statement §10 |
-| T-05 | Feature computation (`f.*` keywords) | — | todo | See Rule Language §2 |
-| T-06 | `GET /health` and `POST /decide` endpoints, validation errors | — | todo | See Problem Statement §5, §8.4 |
-| T-07 | Test harness that replays Night 0 and checks output | — | todo | `problem_set/Night_Watch_Night_0.json` |
-| T-08 | Deploy to a public HTTPS URL | — | todo | Must stay up for 48 hours |
+| T-01 | FastAPI skeleton, `/health`, `/decide`, requirements.txt | m2-astra | todo | One uvicorn worker |
+| T-02 | Rule compiler: English → compiled rule via Claude API, cache | m1-claude | doing | Rule Language §1, §1.7 |
+| T-03 | Ordering: reorder buffer, gap timeout, STALE_SEQ, duplicates, PAYLOAD_MISMATCH | m2-astra | todo | Problem Statement §6, §8.4 |
+| T-04 | Ledger pipeline: balances, HOLD, capacity, DECLINE, FREEZE, verdicts, INTERNAL credit | m2-astra | todo | Problem Statement §10 |
+| T-05 | Features and built-in facts (`f.*`, `txn.*`, `counterparty.*`, `account.balance`) | m1-claude | todo | Rule Language §1.5, §1.6, §2 |
+| T-06 | Validation errors (400s) | m2-astra | todo | Problem Statement §8.4 |
+| T-07 | Replay harness for Night 0 and our own nights | m1-claude | todo | `problem_set/Night_Watch_Night_0.json` |
+| T-08 | Deploy to an always-on HTTPS host | m2-astra + human | todo | Must not sleep; must stay unchanged until 14 Dec 10 PM |
+| T-09 | Rule engine: operators, priority/id order, stop, decision, facts output | m1-claude | todo | Rule Language §1.2–1.4 |
+| T-10 | README: setup, stack, AI tools used, credits | m1-claude | todo | Required by rulebook §3.1 |
