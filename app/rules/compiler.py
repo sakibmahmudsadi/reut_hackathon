@@ -149,18 +149,42 @@ def _parse(text: str) -> dict:
 
 # ---------- endpoints and chains ----------
 
+def _usable_key(key: str) -> bool:
+    return bool(key) and key.isascii() and " " not in key   # skips empty keys and placeholders
+
+
 def _chain(primary: str):
-    """[(base, key, model), ...] for one role, in the order to try."""
-    base, key = _env("LLM_BASE_URL").rstrip("/"), _env("LLM_API_KEY")
-    models = []
-    for m in [primary, primary[:-5] if primary.endswith(":free") else ""] + _env("LLM_FALLBACK_MODELS").split(","):
-        m = m.strip()
-        if m and m not in models:
-            models.append(m)
-    chain = [(base, key, m) for m in models] if base and key else []
-    fb = (_env("LLM_FALLBACK_BASE_URL").rstrip("/"), _env("LLM_FALLBACK_API_KEY"), _env("LLM_FALLBACK_MODEL"))
-    if all(fb):
-        chain.append(fb)
+    """[(base, key, model), ...] for one role, in the order to try:
+    1. the role's own model (Command Code)
+    2. OpenRouter free models (OPENROUTER_MODELS), before any paid call
+    3. the paid version of a ':free' model (Command Code)
+    4. LLM_FALLBACK_MODELS (Command Code)
+    5. the separate endpoint LLM_FALLBACK_BASE_URL / _API_KEY / _MODEL (comma list allowed)
+    """
+    cc_key, or_key = _env("LLM_API_KEY"), _env("OPENROUTER_API_KEY")
+    if cc_key.startswith("sk-or-"):          # an OpenRouter key put in the Command Code slot
+        or_key = or_key or cc_key
+        cc_key = ""
+    cc = (_env("LLM_BASE_URL").rstrip("/"), cc_key)
+    orr = (_env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key)
+    fb = (_env("LLM_FALLBACK_BASE_URL").rstrip("/"), _env("LLM_FALLBACK_API_KEY"))
+
+    def models(s):
+        return [m.strip() for m in s.split(",") if m.strip()]
+
+    plan = [(cc, primary)]
+    plan += [(orr, m) for m in models(_env("OPENROUTER_MODELS"))]
+    if primary.endswith(":free"):
+        plan.append((cc, primary[:-5]))
+    plan += [(cc, m) for m in models(_env("LLM_FALLBACK_MODELS"))]
+    plan += [(fb, m) for m in models(_env("LLM_FALLBACK_MODEL"))]
+
+    chain, seen = [], set()
+    for (base, key), m in plan:
+        if not (base and m and _usable_key(key)) or (base, m) in seen:
+            continue
+        seen.add((base, m))
+        chain.append((base, key, m))
     return chain
 
 

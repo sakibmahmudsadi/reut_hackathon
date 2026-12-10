@@ -98,8 +98,18 @@ CASES = [
 ]
 
 
+def endpoint(openrouter: bool):
+    if openrouter:
+        key = _env("OPENROUTER_API_KEY") or (_env("LLM_API_KEY") if _env("LLM_API_KEY").startswith("sk-or-") else "")
+        return _env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), key
+    return _env("LLM_BASE_URL").rstrip("/"), _env("LLM_API_KEY")
+
+
+OPENROUTER = False
+
+
 async def run_model(model, sem):
-    base, key = _env("LLM_BASE_URL").rstrip("/"), _env("LLM_API_KEY")
+    base, key = endpoint(OPENROUTER)
     results = []
 
     async def one(i, text, expected):
@@ -121,15 +131,19 @@ async def run_model(model, sem):
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="")
+    ap.add_argument("--openrouter", action="store_true", help="call OpenRouter instead of LLM_BASE_URL")
     a = ap.parse_args()
+    global OPENROUTER
+    OPENROUTER = a.openrouter
     roles = {}
     if a.models:
         models = [m.strip() for m in a.models.split(",") if m.strip()]
     else:
         roles = {"T1": _env("LLM_MODEL"), "T2": _env("LLM_CHECK_MODEL"), "TIE": _env("LLM_TIE_MODEL")}
         models = [m for m in dict.fromkeys(roles.values()) if m]
-    if not models or not _env("LLM_BASE_URL") or not _env("LLM_API_KEY"):
-        print("Set LLM_BASE_URL, LLM_API_KEY and model ids in .env first.")
+    base, key = endpoint(OPENROUTER)
+    if not models or not base or not key or not key.isascii():
+        print("Set the base URL, a real API key and model ids in .env first.")
         return
     sem = asyncio.Semaphore(5)
     per_model = {}
